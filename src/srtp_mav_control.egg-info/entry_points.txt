@@ -1,0 +1,2 @@
+[console_scripts]
+srtp-mav-control = srtp_mav_control.cli:main

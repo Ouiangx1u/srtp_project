@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srtp-mav-control"
+version = "0.1.0"
+description = "SRTP MAVLink control utilities based on pymavlink and MAVProxy experiments."
+requires-python = ">=3.10"
+dependencies = [
+    "fastcrc==0.3.6",
+    "lxml==6.1.1",
+    "pymavlink==2.4.49",
+]
+
+[project.scripts]
+srtp-mav-control = "srtp_mav_control.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

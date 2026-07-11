@@ -1,0 +1,9 @@
+connection:
+  device: udp:127.0.0.1:14550
+  baud: 115200
+  source_system: 255
+
+control:
+  servo_min_pwm: 1000
+  servo_max_pwm: 2000
+  command_timeout_s: 3.0

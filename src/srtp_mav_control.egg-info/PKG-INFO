@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: srtp-mav-control
+Version: 0.1.0
+Summary: SRTP MAVLink control utilities based on pymavlink and MAVProxy experiments.
+Requires-Python: >=3.10
+Requires-Dist: fastcrc==0.3.6
+Requires-Dist: lxml==6.1.1
+Requires-Dist: pymavlink==2.4.49
