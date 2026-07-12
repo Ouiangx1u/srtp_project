@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import sys
 
 from .config import ConnectionConfig
-from .mavlink_client import MavlinkClient
+from .mavlink_client import MavlinkClient, MavlinkConnectionError
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -18,7 +19,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = build_parser().parse_args()
     client = MavlinkClient(ConnectionConfig(device=args.device, baud=args.baud))
-    master = client.connect()
+    try:
+        master = client.connect()
+    except MavlinkConnectionError as exc:
+        print(f"Connection failed: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
     print(f"Connected to system {master.target_system}, component {master.target_component}")
 
 

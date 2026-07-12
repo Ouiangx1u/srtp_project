@@ -2,6 +2,8 @@ connection:
   device: udp:127.0.0.1:14550
   baud: 115200
   source_system: 255
+  heartbeat_timeout_s: 10.0
+  message_timeout_s: 1.0
 
 control:
   servo_min_pwm: 1000
